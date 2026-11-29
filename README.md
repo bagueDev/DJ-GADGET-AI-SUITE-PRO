@@ -11,7 +11,7 @@ Library, sampler, stem separation, transcription, melody & MIDI generator and a 
 
 ![Platform](https://img.shields.io/badge/macOS-12%2B-000000?style=for-the-badge&logo=apple)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20Metal-blue?style=for-the-badge)
-![Intel](https://img.shields.io/badge/Intel-from%20source-lightgrey?style=for-the-badge)
+![Intel](https://img.shields.io/badge/Intel-CPU%20%2B%20Torch-lightgrey?style=for-the-badge)
 ![Version](https://img.shields.io/badge/version-3.3.1-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-GPLv3-blue?style=for-the-badge)
 ![Local](https://img.shields.io/badge/runs-100%25%20local-success?style=for-the-badge&logo=shield)
@@ -119,14 +119,14 @@ Playlists as **Rekordbox XML**, **M3U** (Traktor / Serato / VLC) or **JSON**.
 
 - **macOS 12 (Monterey)** or newer
 - **Apple Silicon (M1–M4):** MLX backend for stems, Metal for chat
-- **Intel Macs:** run from source (CPU/Torch path, plan more time for stems). The download is Apple Silicon only for now; an Intel build is planned.
+- **Intel Macs:** own Intel DMG (macOS 11 or newer, CPU with AVX2). Stems run on Torch and chat on the CPU, so both take longer than on Apple Silicon. Small chat models (3B–8B) work best.
 - **RAM:** 8 GB minimum, 16 GB+ recommended
-- **Disk:** ~750 MB app (about 320 MB download), plus the AI models you download
+- **Disk:** ~750 MB app (about 320 MB download) on Apple Silicon, ~1.2 GB app (about 490 MB download) on Intel, plus the AI models you download
 - Windows & Linux: planned, not available yet
 
 ## 🚀 Install
 
-1. Download the latest build from **[Releases](../../releases)**. The DMG is for **Apple Silicon** Macs (M1 or newer); it does not start on Intel Macs.
+1. Download the latest build from **[Releases](../../releases)**: the **ARM** DMG for Apple Silicon Macs (M1 or newer), the **Intel** DMG for Intel Macs. Each one only starts on its own Mac type.
 2. Keep the app next to its model folders (missing folders are created automatically):
    ```
    DJ Gadget AI-Suite Pro.app

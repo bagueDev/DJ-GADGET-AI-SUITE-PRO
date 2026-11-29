@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### 💻 Intel-Build
+- **Intel-DMG** für v3.3.1 – eigenes Build-Skript `app_build_intel_single.sh` (x86_64, macOS 11+). Ohne MLX: Stems laufen automatisch über Torch 2.2.2, der Chat über einen `llama-server` (build 12032) ohne Metal, nur CPU mit AVX2.
+- **Fix:** `mido` fehlte in `requirements_final.txt` – frisch aufgesetzte Umgebungen bauten eine App, in der Melody Lab mit `NameError: name 'MidiFile' is not defined` abbrach.
+
+---
+
 ## [3.3.1] - 2026-11-17
 
 ### 🎲 Melody Lab – Seed & reproduzierbare Ergebnisse (🎹)
