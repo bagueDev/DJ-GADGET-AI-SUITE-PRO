@@ -11,7 +11,7 @@ Bibliothek, Sampler, Stem-Trennung, Transkription, Melodie- & MIDI-Generator und
 
 ![Platform](https://img.shields.io/badge/macOS-12%2B-000000?style=for-the-badge&logo=apple)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20Metal-blue?style=for-the-badge)
-![Intel](https://img.shields.io/badge/Intel-aus%20Quellcode-lightgrey?style=for-the-badge)
+![Intel](https://img.shields.io/badge/Intel-CPU%20%2B%20Torch-lightgrey?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-3.3.1-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/Lizenz-GPLv3-blue?style=for-the-badge)
 ![Local](https://img.shields.io/badge/läuft-100%25%20lokal-success?style=for-the-badge&logo=shield)
@@ -119,14 +119,14 @@ Playlists als **Rekordbox XML**, **M3U** (Traktor / Serato / VLC) oder **JSON**.
 
 - **macOS 12 (Monterey)** oder neuer
 - **Apple Silicon (M1–M4):** MLX-Backend für Stems, Metal für den Chat
-- **Intel-Macs:** aus dem Quellcode startbar (CPU/Torch-Pfad, Stems brauchen länger). Der Download ist vorerst nur für Apple Silicon; ein Intel-Build ist geplant.
+- **Intel-Macs:** eigene Intel-DMG (macOS 11 oder neuer, CPU mit AVX2). Stems laufen über Torch und der Chat auf der CPU, beides dauert länger als auf Apple Silicon. Kleine Chat-Modelle (3B–8B) laufen am besten.
 - **RAM:** mindestens 8 GB, empfohlen 16 GB+
-- **Speicher:** ca. 750 MB App (rund 320 MB Download), dazu die KI-Modelle, die du lädst
+- **Speicher:** ca. 750 MB App (rund 320 MB Download) auf Apple Silicon, ca. 1,2 GB App (rund 490 MB Download) auf Intel, dazu die KI-Modelle, die du lädst
 - Windows & Linux: geplant, noch nicht verfügbar
 
 ## 🚀 Installation
 
-1. Neuesten Build unter **[Releases](../../releases)** herunterladen. Die DMG ist für Macs mit **Apple Silicon** (M1 oder neuer); auf Intel-Macs startet sie nicht.
+1. Neuesten Build unter **[Releases](../../releases)** herunterladen: die **ARM**-DMG für Macs mit Apple Silicon (M1 oder neuer), die **Intel**-DMG für Intel-Macs. Jede startet nur auf ihrem Mac-Typ.
 2. App neben den Modell-Ordnern ablegen (fehlende Ordner werden automatisch erstellt):
    ```
    DJ Gadget AI-Suite Pro.app
