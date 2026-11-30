@@ -1,6 +1,33 @@
 #!/bin/bash
 set -euo pipefail
 
+# Apple-Silicon-Build (arm64) von DJ Gadget AI-Suite Pro: eine App, MLX für Stems, Metal für den Chat.
+# Für Intel-Macs gibt es app_build_intel_single.sh.
+#
+# Einmalige Vorbereitung auf einem Mac mit Apple Silicon (M1 oder neuer).
+# Gebraucht werden Python 3.11, die Xcode Command Line Tools (xcode-select --install) und CMake.
+#
+# 1) venv (Python 3.11) mit allen Paketen:
+#      python3.11 -m venv venv
+#      venv/bin/pip install -r requirements_final.txt
+#
+# 2) llama-server für den Chat (gleicher Stand wie im Release: build 12032, commit dde879bc4),
+#    mit Metal, statisch gelinkt, ohne OpenSSL:
+#      git clone --depth 1 --branch b12032 https://github.com/ggml-org/llama.cpp.git llama.cpp-src
+#      cd llama.cpp-src
+#      MACOSX_DEPLOYMENT_TARGET=12.0 cmake -B build -DCMAKE_BUILD_TYPE=Release \
+#          -DLLAMA_BUILD_NUMBER=12032 -DLLAMA_BUILD_COMMIT=dde879bc4 \
+#          -DBUILD_SHARED_LIBS=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_CURL=OFF \
+#          -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+#      MACOSX_DEPLOYMENT_TARGET=12.0 cmake --build build --target llama-server -j 8
+#      mkdir -p ../llama_server_bin && cp build/bin/llama-server LICENSE ../llama_server_bin/
+#      cd ..
+#    LLAMA_BUILD_NUMBER ist Pflicht: beim flachen Klon würde sonst die Web UI "b1" gesucht und der Build scheitert.
+#
+# 3) Bauen:
+#      ./app_build_arm_single.sh
+#    Ergebnis: dist/<App-Name>.app und dist/<App-Name>.dmg
+
 # --- KONFIGURATION ---
 APP_NAME="DJ Gadget AI-Suite Pro v3.3.1 @bagueDEV ARM"
 ICON_FILE="icon.icns"
@@ -14,6 +41,16 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 echo -e "${GREEN}=== START SINGLE-BINARY BUILD (ARM / M1-M4 OPTIMIZED) ===${NC}"
+
+if [ "$(uname -m)" != "arm64" ]; then
+    echo -e "${RED}❌ Dieses Skript muss auf einem Mac mit Apple Silicon laufen (für Intel: app_build_intel_single.sh).${NC}"
+    exit 1
+fi
+
+if [ ! -x "llama_server_bin/llama-server" ]; then
+    echo -e "${RED}❌ llama_server_bin/llama-server fehlt (arm64-Build mit Metal benötigt, siehe Anleitung oben im Skript).${NC}"
+    exit 1
+fi
 
 # Python / PyInstaller Ermittlung (WICHTIG: python3.11, da alle Pakete dort installiert sind)
 PY_CMD="python3"

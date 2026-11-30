@@ -27,6 +27,7 @@ temp_loop_preview.wav
 # External binaries (use Git LFS or download separately)
 llama.cpp/
 llama.cpp_*/
+llama.cpp-src/
 llama_cpp_*/
 llama_server_bin/
 llama_server_bin_backup_*/

@@ -139,6 +139,15 @@ Playlists as **Rekordbox XML**, **M3U** (Traktor / Serato / VLC) or **JSON**.
 
 No AI models are included. The app is portable and also runs from a USB stick.
 
+## 🛠️ Build from source
+
+You can build the app yourself from this repository. Each Mac type has its own script, and the setup steps are at the top of each script:
+
+- **Apple Silicon:** [`app_build_arm_single.sh`](app_build_arm_single.sh)
+- **Intel:** [`app_build_intel_single.sh`](app_build_intel_single.sh)
+
+In short: create a Python 3.11 venv and install the packages, build `llama-server` from llama.cpp (tag `b12032`) into `llama_server_bin/`, then run the script. The app and the DMG end up in `dist/`. You need the Xcode Command Line Tools and CMake.
+
 ## 📖 Documentation
 
 - User manual (German): [`BENUTZERHANDBUCH.md`](BENUTZERHANDBUCH.md) (Word version in [`docs/`](docs/))
