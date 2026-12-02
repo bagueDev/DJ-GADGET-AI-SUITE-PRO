@@ -95,7 +95,7 @@ Faster-Whisper, offline. Ausgabe als `.txt` und **`.lrc`** mit Zeitstempeln. Bat
 ![Transcriber](docs/screenshots/transcriber.png)
 
 ### 🤖 AI Chat
-Beliebige GGUF-Modelle über llama.cpp (Metal-beschleunigt) mit einem Systemprompt für Musik, Verlauf, HTML-Export und der **nativen llama.cpp-Weboberfläche** im Browser.
+Beliebige GGUF-Modelle über llama.cpp (Metal auf Apple Silicon, CPU auf Intel) mit einem Systemprompt für Musik, Verlauf, HTML-Export und der **nativen llama.cpp-Weboberfläche** im Browser.
 
 **Optionaler Webzugriff per MCP:** Setze im Chat-Tab den Haken bei **🔌 MCP proxy (Web UI)**, bevor du 🚀 Start drückst (standardmäßig aus). Trage dann die URL deines eigenen MCP-Servers ein oder nutze **V.I.N.C.E.N.T.** (unser Open-Source-MCP-Server, [github.com/bagueDev](https://github.com/bagueDev)). Verbinde nur Server, denen du vertraust, denn sie geben dem Modell Werkzeuge in die Hand.
 
@@ -120,7 +120,7 @@ Playlists als **Rekordbox XML**, **M3U** (Traktor / Serato / VLC) oder **JSON**.
 
 - **macOS 12 (Monterey)** oder neuer
 - **Apple Silicon (M1–M4):** MLX-Backend für Stems, Metal für den Chat
-- **Intel-Macs:** eigene Intel-DMG (macOS 11 oder neuer, CPU mit AVX2). Stems laufen über Torch und der Chat auf der CPU, beides dauert länger als auf Apple Silicon. Kleine Chat-Modelle (3B–8B) laufen am besten.
+- **Intel-Macs:** eigene Intel-DMG (macOS 11 oder neuer, CPU mit AVX2). Stems laufen über Torch und der Chat auf der CPU, beides dauert länger als auf Apple Silicon. Kleine Chat-Modelle (3B–8B) laufen am besten. Mit einer eGPU kannst du im Chat-Tab einen eigenen llama-server mit Vulkan wählen (🔧 Server-Binary), siehe Benutzerhandbuch.
 - **RAM:** mindestens 8 GB, empfohlen 16 GB+
 - **Speicher:** ca. 750 MB App (rund 320 MB Download) auf Apple Silicon, ca. 1,2 GB App (rund 490 MB Download) auf Intel, dazu die KI-Modelle, die du lädst
 - Windows & Linux: geplant, noch nicht verfügbar

@@ -12,7 +12,7 @@ Die DJ Gadget AI-Suite Pro ist das Schweizer Taschenmesser für DJs, Produzenten
 
 - **100 % Offline:** keine Cloud, kein Abo. Alle KIs (Demucs, Whisper, Llama) laufen lokal auf deinem Rechner.
 - **All-in-One:** ersetzt Analyzer-, Tagging-, Stems-, Transkriptions- und Chat-Spezialtools.
-- **High-End-Qualität:** Demucs (Stems), Faster-Whisper (Lyrics), llama-server mit Metal-Beschleunigung (Chat).
+- **High-End-Qualität:** Demucs (Stems), Faster-Whisper (Lyrics), llama-server für den Chat (Metal auf Apple Silicon, CPU auf Intel).
 - **Formate:** MP3, WAV, FLAC, M4A, AIFF — inkl. Cover-Tagging auch bei WAV/AIFF.
 
 ## 2. Installation & Ordnerstruktur 🚀
@@ -167,10 +167,13 @@ Der Converter arbeitet mit festen Regeln, nicht mit einem trainierten KI-Modell.
 
 ## 9. AI Chat 🤖 (Stand v3.3)
 
-- GGUF-Modelle (z. B. Llama-3/Mistral-Instruct) nach `AI_Models` legen, 🔄 drücken, 🚀 Start (Metal-beschleunigt).
+- GGUF-Modelle (z. B. Llama-3/Mistral-Instruct) nach `AI_Models` legen, 🔄 drücken, 🚀 Start. Auf Apple Silicon rechnet die Grafikeinheit (Metal) mit, auf Intel-Macs läuft der mitgelieferte Server nur auf der CPU.
 - **Erste Regler-Reihe:** 🌡️ Temp (0,1 faktisch – 1,2+ kreativ), 🔢 MaxT (Antwortlänge), 🚫🔁 Rep-Penalty (gegen Wiederholungen, ca. 1,1–1,2).
 - **Zweite Reihe:** 🎯 TopP (0,5 fokussiert – 1,0 offen), 🔝 TopK (wirkt v. a. bei hoher Temp), 🧠 Ctx (512–256k, RAM beachten).
-- **🔧 Server-Binary (optional):** eigene llama-server-Binary über Datei-Picker oder `~/.djgadget/chat_server.json` / `LLAMA_SERVER_PATH`. Standard = gebündelt.
+- **🔧 Server-Binary (optional):** eigene llama-server-Binary über Datei-Picker oder `~/.djgadget/chat_server.json` / `LLAMA_SERVER_PATH`. Standard = gebündelt. 🗑️ schaltet zurück auf die mitgelieferte Version.
+  - **Wofür?** Für einen **neueren llama.cpp-Build** (neue Modelle, schnellere Kernels) oder für eine **eGPU am Intel-Mac mit Vulkan**. Die App startet den Server immer mit `-ngl 99`: Kann deine Binary eine Grafikkarte nutzen, liegt das ganze Modell automatisch auf der GPU.
+  - **Woher?** Fertige Builds und die Bauanleitung (auch für Vulkan) gibt es bei llama.cpp: [Releases](https://github.com/ggml-org/llama.cpp/releases) · [Build-Anleitung](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md). Die Datei `llama-server` mit 📂 auswählen. Passende Optionen, z. B. `--device` für eine bestimmte Grafikkarte, trägst du unter ⚙️ Extra server flags ein. Ob die eGPU mitrechnet, siehst du in der Aktivitätsanzeige unter Fenster → GPU-Verlauf.
+  - **Version:** Die App gibt beim Start Optionen wie `--reasoning off`, `--flash-attn 1` und `--cors-origins` mit. Nimm deshalb einen Build ab **b12032** (Stand der mitgelieferten Version) oder neuer. Ältere Builds kennen diese Optionen nicht und starten nicht; die Fehlermeldung steht dann im Chat.
 - System Prompt = Rolle (z. B. Rap-Coach); 🗑️ Clear Context ohne Neustart; 🌐 HTML-Export; 🌐 Web UI im Browser.
 - **Regler wirken sofort:** Temp, MaxT, Rep, TopP und TopK gelten für die nächste Nachricht. Nur **Ctx** und der **System Prompt** werden beim 🚀 Start festgelegt.
 - **✋ Stop reply** bricht nur die laufende Antwort ab, das Modell bleibt geladen. **⏹ STOP** beendet die Engine und gibt den Speicher frei.
