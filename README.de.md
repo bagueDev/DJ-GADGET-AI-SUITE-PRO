@@ -18,10 +18,11 @@ Bibliothek, Sampler, Stem-Trennung, Transkription, Melodie- & MIDI-Generator und
 
 [English version](README.md)
 
-<a href="https://youtube.com/shorts/aAOCQz_gQw0"><img src="https://img.youtube.com/vi/aAOCQz_gQw0/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Promo-Video auf YouTube" width="400"></a>
-<a href="https://youtube.com/shorts/QWyDC2p3mSE"><img src="https://img.youtube.com/vi/QWyDC2p3mSE/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Sampler vs. DAW auf YouTube" width="400"></a>
+<a href="https://youtube.com/shorts/aAOCQz_gQw0"><img src="https://img.youtube.com/vi/aAOCQz_gQw0/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Promo-Video auf YouTube" width="270"></a>
+<a href="https://youtube.com/shorts/QWyDC2p3mSE"><img src="https://img.youtube.com/vi/QWyDC2p3mSE/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Sampler vs. DAW auf YouTube" width="270"></a>
+<a href="https://youtube.com/shorts/avqqVecD8SA"><img src="https://img.youtube.com/vi/avqqVecD8SA/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Funktionsüberblick auf YouTube" width="270"></a>
 
-▶️ **Auf YouTube ansehen:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 Wege, ein Sample – Sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE)
+▶️ **Auf YouTube ansehen:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 Wege, ein Sample – Sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE) · [Kostenlose DJ- & Producer-App – Stems, Lyrics, MIDI, KI-Chat](https://youtube.com/shorts/avqqVecD8SA)
 
 </div>
 
