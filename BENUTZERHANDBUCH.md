@@ -62,7 +62,7 @@ Die App ist portabel — lege sie mit diesen Ordnern zusammen ab (fehlende Ordne
 - **Smart Analysis:** BPM, Tonart (Camelot), Tracklänge. BPM-Range (Min/Max) gegen Halftime-Fehler — z. B. 160–190 für DnB (174 statt 87).
 - **Auto-Tag ⚠️:** schreibt BPM + Key direkt in die Datei (nur diese zwei Felder, Rest bleibt erhalten).
 - **Tabelle:** sortieren, filtern (BPM-Range, Key wie 8A, Textsuche — kombinierbar), `D` zum Löschen, `Z`/↩️ Undo.
-- Rescan einzelner Tracks (0-BPM-Fälle), x2//2-Korrektur per Rechtsklick.
+- Rescan einzelner Tracks (0-BPM-Fälle), x2//2-Korrektur per Rechtsklick. Rescan schreibt BPM und Key nur mit eingeschaltetem Auto-Tag in die Dateien.
 - **Pro-Player & Sampler:** Play/Pause (Toggle), Stop, ±10 s Spulen; IN/OUT-Punkte; 🧲 Snap to Beat (magnetisches Taktgitter); Smart Loops 2/4/8/16/32 Bars ab aktueller Position; 🔁 Preview-Loop; ➡️ Exit Loop (phasenrein); 💾 Save Loop als WAV (✨ Polish: Normalisierung + Micro-Fades).
 
 ## 5. Metadata Editor ✏️

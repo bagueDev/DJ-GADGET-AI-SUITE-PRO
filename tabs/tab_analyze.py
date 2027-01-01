@@ -842,7 +842,25 @@ class AnalyzeTab(ctk.CTkFrame):
 
     # --- SCAN & WORKER LOGIC ---
 
+    def analysis_running(self):
+        """True (mit Hinweis), solange ein Scan, Import oder Rescan läuft oder gerade abbricht."""
+        if not self.is_scanning and self.btn_scan.cget("state") != "disabled":
+            return False
+        messagebox.showinfo("Please wait", "An analysis is already running.\nWait until it is finished or press Stop Import.", parent=self.app)
+        return True
+
+    def run_analyzer(self, args, csv_path):
+        """Analysiert eine Datei. Ohne Ergebnis (Absturz) folgt ein zweiter Versuch."""
+        if os.path.exists(csv_path): os.remove(csv_path)   # Rest eines abgebrochenen Laufs
+        for _ in range(2):
+            subprocess.run(get_worker_cmd("analyzer") + args, capture_output=True, text=True)
+            if os.path.exists(csv_path): return True
+        name = os.path.basename(args[0])
+        self.after(0, lambda: self.app.log_tab.log(f"❌ Analysis failed: {name}"))
+        return False
+
     def start_scan_thread(self):
+        if self.analysis_running(): return
         # 1. Pfad-Ermittlung (Deine Logik: Erst lokal, dann global)
         f = self.local_path_entry.get()
         if not os.path.isdir(f): 
@@ -967,6 +985,8 @@ class AnalyzeTab(ctk.CTkFrame):
                 self.after(0, lambda: self.finish_scan(temp_csv))
             else:
                 # ABBRUCH oder FEHLER
+                if not self.app.closing and self.is_scanning:
+                    self.after(0, lambda: self.app.log_tab.log("❌ The analysis stopped unexpectedly. Please start the scan again."))
                 self.after(0, self.reset_scan_buttons)
                 
         except Exception as e:
@@ -1026,13 +1046,15 @@ class AnalyzeTab(ctk.CTkFrame):
     def rescan_multiple_tracks(self):
         sel = self.tree.selection()
         if not sel: return
+        if self.analysis_running(): return
         self.is_scanning = True
         self.btn_scan.configure(state="disabled")
         self.btn_stop_scan.configure(state="normal")
         self.app.log_tab.log(f"🔄 Starting rescan for {len(sel)} tracks...")
-        threading.Thread(target=self.run_multi_rescan, args=(list(sel),), daemon=True).start()
+        w_tags = "True" if self.var_write_tags.get() else "False"  # Tags nur schreiben, wenn Auto-Tag an ist
+        threading.Thread(target=self.run_multi_rescan, args=(list(sel), w_tags), daemon=True).start()
 
-    def run_multi_rescan(self, ids):
+    def run_multi_rescan(self, ids, w_tags):
         import tempfile
         total = len(ids)
         for i, iid in enumerate(ids):
@@ -1041,15 +1063,18 @@ class AnalyzeTab(ctk.CTkFrame):
             if not t: continue
             self.after(0, lambda x=iid: self.tree.set(x, column="Tags", value="⏳..."))
             t_csv = os.path.join(tempfile.gettempdir(), f"rescan_{i}.csv")
-            cmd = get_worker_cmd("analyzer") + [t['Pfad'], t_csv, "True", "0", "999"]
-            subprocess.run(cmd, capture_output=True)
-            if os.path.exists(t_csv):
-                df = pd.read_csv(t_csv)
-                if not df.empty:
-                    new_d = df.to_dict('records')[0]
-                    self.data_map[iid] = new_d
-                    self.after(0, lambda x=iid, d=new_d: self.update_single_tree_row(x, d))
-                os.remove(t_csv)
+            try:
+                if self.run_analyzer([t['Pfad'], t_csv, w_tags, "0", "999"], t_csv):
+                    df = pd.read_csv(t_csv)
+                    os.remove(t_csv)
+                    if not df.empty:
+                        new_d = df.to_dict('records')[0]
+                        self.data_map[iid] = new_d
+                        self.after(0, lambda x=iid, d=new_d: self.update_single_tree_row(x, d))
+                else:
+                    self.after(0, lambda x=iid: self.tree.set(x, column="Tags", value="Err"))
+            except Exception as e:
+                log.warning("Rescan failed for %s: %s", t.get('Dateiname', iid), e)
             self.after(0, lambda v=(i+1)/total: self.app.global_progress.set(v))
         self.after(0, self.reset_scan_buttons)
         # Abschluss
@@ -1380,6 +1405,7 @@ class AnalyzeTab(ctk.CTkFrame):
         self.app.focus_force()   
 
     def add_files_dialog(self):
+        if self.analysis_running(): return
         # Mehrere Dateien auswählen
         files = filedialog.askopenfilenames(filetypes=[("Audio", "*.mp3 *.wav *.flac *.aiff *.aif *.m4a")])
           # --- FALL A: ABBRUCH ---
@@ -1421,6 +1447,7 @@ class AnalyzeTab(ctk.CTkFrame):
         Empfängt Dateien und zeigt den Log-Eintrag SOFORT an.
         """
         if not files: return
+        if self.analysis_running(): return
 
         # 1. UI vorbereiten
         self.is_scanning = True
@@ -1460,13 +1487,11 @@ class AnalyzeTab(ctk.CTkFrame):
 
             unique_id = uuid.uuid4().hex[:8]
             temp_csv = os.path.join(tempfile.gettempdir(), f"pro_add_{unique_id}.csv")
-            cmd = get_worker_cmd("analyzer") + [fpath, temp_csv, w_tags, mi, ma]
-            
             try:
                 self.after(0, lambda n=os.path.basename(fpath): self.app.log_tab.log(f"🔍 Analyzing: {n}"))
                 
                 # Führt die Analyse aus
-                subprocess.run(cmd, capture_output=True, text=True)
+                self.run_analyzer([fpath, temp_csv, w_tags, mi, ma], temp_csv)
                 
                 # Daten importieren (Fortschrittsbalken und CSV einlesen)
                 self.after(0, lambda v=(i+1)/total: self.app.global_progress.set(v))

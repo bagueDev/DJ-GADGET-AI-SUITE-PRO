@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🎧 Analyzer
 - **Fix: Beat-Grid nach Tempo-Korrektur** – wurde ein Track auf ein verwandtes Tempo eingerastet erkannt (z. B. DnB mit 117 statt 87,5 BPM), passte nach der Korrektur nur die BPM-Zahl. Jetzt wird auch das Grid neu bestimmt. Bereits gescannte Tracks brauchen dafür einen Rescan.
 - **Fix: BPM (2x) und (/2)** ändern jetzt auch die Anzeige im Player.
+- **Fix: Analyse stürzte dauerhaft ab**, wenn nach der Installation die ersten zwei Analysen gleichzeitig liefen (z. B. Scan und File+). Dabei wurde der Zwischenspeicher von Numba beschädigt. Jetzt läuft immer nur eine Analyse, der Speicher liegt in einem eigenen Ordner (`~/.djgadget/cache`) und wird nach einem Absturz neu angelegt.
+- **Fix: Rescan schrieb immer Tags** – BPM und Key landen jetzt nur noch in den Dateien, wenn 🏷️⚡ Auto-Tag an ist.
+- **Hinweis statt Doppelstart** – läuft schon eine Analyse, melden das Start Scan, File+, Rescan und das Senden aus anderen Tabs. Schlägt eine Analyse fehl, steht es im Log.
 
 ### ℹ️ About
 - Kontakt läuft jetzt über die GitHub-Seite; der Link im About-Fenster ist anklickbar.

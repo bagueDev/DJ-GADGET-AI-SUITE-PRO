@@ -4,7 +4,9 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
+import contextlib
 import os
+import shutil
 import sys
 import pandas as pd
 import numpy as np
@@ -352,6 +354,52 @@ def analyze_track(file_path, do_write_tags=False, min_bpm=0, max_bpm=999):
         print(f"Error analyzing {file_path}: {e}")
         return {"Dateiname": os.path.basename(file_path), "BPM": 0, "Time": "--:--", "Camelot": "-", "Key": "-", "Tags": "Err", "Pfad": str(file_path), "Größe": 0, "Beats": ""}
 
+def _use_numba_cache(path):
+    """Lenkt den Zwischenspeicher für kompilierte librosa-Funktionen in einen eigenen Ordner."""
+    import numba
+    import numba.misc.appdirs as appdirs
+    os.environ["NUMBA_CACHE_DIR"] = path                # gilt beim Start aus dem Quellcode
+    numba.config.reload_config()
+    appdirs.user_cache_dir = lambda *a, **k: path       # gilt in der gebauten App
+
+
+@contextlib.contextmanager
+def exclusive_numba_cache(base=None):
+    """Lässt immer nur eine Analyse gleichzeitig laufen und hält ihren Numba-Speicher heil.
+
+    Kompilieren zwei Prozesse zum ersten Mal gleichzeitig, passen die abgelegten Dateien nicht
+    zusammen, und jede spätere Analyse stürzt ab. Die Sperrdatei verhindert das. Solange eine
+    Analyse läuft, steht "running" darin. Findet der nächste Start diesen Eintrag noch vor, ist
+    der letzte Lauf abgestürzt oder abgebrochen worden: Dann wird der Speicher neu angelegt.
+    """
+    base = base or os.path.join(os.path.expanduser("~"), ".djgadget", "cache")
+    cache = os.path.join(base, "numba")
+    try:
+        import fcntl
+        os.makedirs(cache, exist_ok=True)
+        lock = open(os.path.join(base, "analyzer.lock"), "a+")
+        fcntl.flock(lock, fcntl.LOCK_EX)                # wartet, bis die andere Analyse fertig ist
+    except (ImportError, OSError) as e:
+        print(f"Analyzer lock unavailable: {e}", file=sys.stderr)
+        lock = None
+    if lock is None:
+        yield
+        return
+    with lock:
+        lock.seek(0)
+        if lock.read():
+            shutil.rmtree(cache, ignore_errors=True)
+            os.makedirs(cache, exist_ok=True)
+        lock.truncate(0)
+        lock.write("running")
+        lock.flush()
+        _use_numba_cache(cache)
+        try:
+            yield
+        finally:
+            lock.truncate(0)
+
+
 def main_worker():
     args = sys.argv[1:]
     if "--worker" in args:
@@ -385,10 +433,11 @@ def main_worker():
             
             print(f"START:{len(files)}", flush=True)
             results = []
-            for i, f in enumerate(files):
-                res = analyze_track(f, write_tags, min_b, max_b)
-                results.append(res)
-                print(f"PROGRESS:{i+1}/{len(files)}:{res['Dateiname']}", flush=True)
+            with exclusive_numba_cache():
+                for i, f in enumerate(files):
+                    res = analyze_track(f, write_tags, min_b, max_b)
+                    results.append(res)
+                    print(f"PROGRESS:{i+1}/{len(files)}:{res['Dateiname']}", flush=True)
             
             pd.DataFrame(results).to_csv(output_csv, index=False)
             print("✅DONE", flush=True)
