@@ -21,9 +21,10 @@ Bibliothek, Sampler, Stem-Trennung, Transkription, Melodie- & MIDI-Generator und
 <a href="https://youtube.com/shorts/aAOCQz_gQw0"><img src="https://img.youtube.com/vi/aAOCQz_gQw0/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Promo-Video auf YouTube" width="400"></a>
 <a href="https://youtube.com/shorts/QWyDC2p3mSE"><img src="https://img.youtube.com/vi/QWyDC2p3mSE/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Sampler vs. DAW auf YouTube" width="400"></a><br>
 <a href="https://youtube.com/shorts/avqqVecD8SA"><img src="https://img.youtube.com/vi/avqqVecD8SA/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Funktionsüberblick auf YouTube" width="400"></a>
-<a href="https://youtube.com/shorts/-uYlANiRsT8"><img src="https://img.youtube.com/vi/-uYlANiRsT8/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Transkription auf YouTube" width="400"></a>
+<a href="https://youtube.com/shorts/-uYlANiRsT8"><img src="https://img.youtube.com/vi/-uYlANiRsT8/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Transkription auf YouTube" width="400"></a><br>
+<a href="https://youtube.com/shorts/yqXjujhf3uw"><img src="https://img.youtube.com/vi/yqXjujhf3uw/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – Video Vocals entfernen auf YouTube" width="400"></a>
 
-▶️ **Auf YouTube ansehen:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 Wege, ein Sample – Sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE) · [Kostenlose DJ- & Producer-App – Stems, Lyrics, MIDI, KI-Chat](https://youtube.com/shorts/avqqVecD8SA) · [Nie mehr abtippen – Video-Ton zu Text](https://youtube.com/shorts/-uYlANiRsT8)
+▶️ **Auf YouTube ansehen:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 Wege, ein Sample – Sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE) · [Kostenlose DJ- & Producer-App – Stems, Lyrics, MIDI, KI-Chat](https://youtube.com/shorts/avqqVecD8SA) · [Nie mehr abtippen – Video-Ton zu Text](https://youtube.com/shorts/-uYlANiRsT8) · [Vocals aus jedem Song entfernen – kostenlos und lokal](https://youtube.com/shorts/yqXjujhf3uw)
 
 </div>
 

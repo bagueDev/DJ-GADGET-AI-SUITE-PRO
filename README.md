@@ -21,9 +21,10 @@ Library, sampler, stem separation, transcription, melody & MIDI generator and a 
 <a href="https://youtube.com/shorts/aAOCQz_gQw0"><img src="https://img.youtube.com/vi/aAOCQz_gQw0/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – promo video on YouTube" width="400"></a>
 <a href="https://youtube.com/shorts/QWyDC2p3mSE"><img src="https://img.youtube.com/vi/QWyDC2p3mSE/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – sampler vs. DAW video on YouTube" width="400"></a><br>
 <a href="https://youtube.com/shorts/avqqVecD8SA"><img src="https://img.youtube.com/vi/avqqVecD8SA/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – feature overview video on YouTube" width="400"></a>
-<a href="https://youtube.com/shorts/-uYlANiRsT8"><img src="https://img.youtube.com/vi/-uYlANiRsT8/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – transcription video on YouTube" width="400"></a>
+<a href="https://youtube.com/shorts/-uYlANiRsT8"><img src="https://img.youtube.com/vi/-uYlANiRsT8/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – transcription video on YouTube" width="400"></a><br>
+<a href="https://youtube.com/shorts/yqXjujhf3uw"><img src="https://img.youtube.com/vi/yqXjujhf3uw/maxresdefault.jpg" alt="DJ Gadget AI-Suite Pro – vocal removal video on YouTube" width="400"></a>
 
-▶️ **Watch on YouTube:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 ways, same sample – sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE) · [Free DJ & producer app – stems, lyrics, MIDI, AI chat](https://youtube.com/shorts/avqqVecD8SA) · [Stop typing your script – video audio to text](https://youtube.com/shorts/-uYlANiRsT8)
+▶️ **Watch on YouTube:** [Promo – BPM · Key · MIDI](https://youtube.com/shorts/aAOCQz_gQw0) · [2 ways, same sample – sampler vs. DAW](https://youtube.com/shorts/QWyDC2p3mSE) · [Free DJ & producer app – stems, lyrics, MIDI, AI chat](https://youtube.com/shorts/avqqVecD8SA) · [Stop typing your script – video audio to text](https://youtube.com/shorts/-uYlANiRsT8) · [Remove vocals from any song – free and local](https://youtube.com/shorts/yqXjujhf3uw)
 
 </div>
 
