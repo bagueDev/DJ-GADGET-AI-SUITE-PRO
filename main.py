@@ -701,7 +701,7 @@ class DJApp(ctk.CTk):
 
         # 1. Titel & Dev
         ctk.CTkLabel(about, text="© DJ Gadget AI-Suite Pro", font=("Arial", 18, "bold")).pack(pady=(20, 5))
-        ctk.CTkLabel(about, text=" © Version 3.3.2 | Build 2026 ", text_color="gray").pack()
+        ctk.CTkLabel(about, text=" © Version 3.3.2 | Build 2027 ", text_color="gray").pack()
         ctk.CTkLabel(about, text="Bascharan Guersoy ©", text_color="#007aff", font=("Arial", 12, "bold")).pack(pady=2)
         ctk.CTkLabel(about, text="Developed by @bagueDev", text_color="#007aff", font=("Arial", 12, "bold")).pack(pady=6)
         ctk.CTkLabel(about, text="Copyright © 2026 Bascharan Guersoy (@bagueDev)", text_color="gray", font=("Arial", 10)).pack(pady=1)
@@ -720,7 +720,10 @@ class DJApp(ctk.CTk):
         
         ctk.CTkButton(about, text="📜 View Full License (GPLv3)", width=200, command=open_license, fg_color="gray").pack(pady=5)
         
-        ctk.CTkLabel(about, text="© achten.enteral.5z@icloud.com", text_color="#007aff", font=("Arial", 10, "bold")).pack(pady=1)
+        repo = "github.com/bagueDev/DJ-GADGET-AI-SUITE-PRO"
+        link = ctk.CTkLabel(about, text=repo, text_color="#007aff", font=("Arial", 10, "bold"), cursor="pointinghand")
+        link.pack(pady=1)
+        link.bind("<Button-1>", lambda e: subprocess.run(["open", f"https://{repo}"]))
         
         # 2. Lizenz-Textfeld (Scrollbar)
         license_text = """

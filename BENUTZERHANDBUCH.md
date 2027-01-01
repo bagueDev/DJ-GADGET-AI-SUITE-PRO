@@ -1,6 +1,6 @@
 # 📘 Benutzerhandbuch — DJ Gadget AI-Suite Pro
 
-**Version 3.3.2 · Januar 2027 · Developed by @bagueDev · Kontakt: achten.enteral.5z@icloud.com**
+**Version 3.3.2 · Januar 2027 · Developed by @bagueDev · Kontakt: [GitHub](https://github.com/bagueDev/DJ-GADGET-AI-SUITE-PRO)**
 
 Dieses Handbuch vereint die bisherigen Einzel-Handbücher (v1.0, v1.4, v1.5, v1.6.3, V2.0) in einem Dokument und ist auf Stand v3.3.2 aktualisiert. Alle Änderungen pro Version stehen im [CHANGELOG](CHANGELOG.md).
 

@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fix: Beat-Grid nach Tempo-Korrektur** – wurde ein Track auf ein verwandtes Tempo eingerastet erkannt (z. B. DnB mit 117 statt 87,5 BPM), passte nach der Korrektur nur die BPM-Zahl. Jetzt wird auch das Grid neu bestimmt. Bereits gescannte Tracks brauchen dafür einen Rescan.
 - **Fix: BPM (2x) und (/2)** ändern jetzt auch die Anzeige im Player.
 
+### ℹ️ About
+- Kontakt läuft jetzt über die GitHub-Seite; der Link im About-Fenster ist anklickbar.
+
 ## [3.3.1] - 2026-11-17
 
 ### 💻 Intel-Build
