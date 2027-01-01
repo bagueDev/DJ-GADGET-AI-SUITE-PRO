@@ -12,6 +12,7 @@ log = logging.getLogger("djgadget")
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
+import re
 import threading
 import subprocess
 import sys
@@ -26,7 +27,7 @@ import io
 from PIL import Image
 from helpers import (get_executable_path, CAMELOT_COLORS, import_playlist_file, 
                      show_details_popup, read_tags_quick, extract_cover_data,
-                     reveal_in_finder, get_raw_metadata_string)
+                     reveal_in_finder, get_raw_metadata_string, polish_loop)
 
 def get_worker_cmd(worker_type):
     cmd = [sys.executable]
@@ -35,6 +36,11 @@ def get_worker_cmd(worker_type):
         cmd.append(main_script)
     cmd.extend(["--worker", worker_type])
     return cmd
+
+def with_bpm(title, bpm):
+    """Ersetzt die BPM am Ende der Player-Zeile ("▶ Name (87 BPM)"); andere Texte bleiben."""
+    return re.sub(r"\((?:\d+|\?) BPM\)$", f"({int(bpm)} BPM)", title)
+
 
 class AnalyzeTab(ctk.CTkFrame):
     def __init__(self, parent, main_app):
@@ -99,8 +105,6 @@ class AnalyzeTab(ctk.CTkFrame):
         ctk.CTkCheckBox(act, text="🧲 Snap", variable=self.var_snap, width=60).pack(side="left", padx=10)
         self.var_polish = ctk.BooleanVar(value=True)
         ctk.CTkCheckBox(act, text="✨ Polish", variable=self.var_polish, width=60).pack(side="left", padx=5)
-        self.var_trim = ctk.BooleanVar(value=False)
-        ctk.CTkCheckBox(act, text="✂️ Auto-Trim", variable=self.var_trim).pack(side="left", padx=10)
         
         self.btn_scan = ctk.CTkButton(act, text="🎧🔍 Start Scan", command=self.start_scan_thread, width=120, fg_color="#007aff")
         self.btn_scan.pack(side="right", padx=10)
@@ -830,6 +834,9 @@ class AnalyzeTab(ctk.CTkFrame):
                     v = list(self.tree.item(iid, 'values'))
                     v[1] = new_b
                     self.tree.item(iid, values=v)
+                    if t.get('Pfad') == self.current_playing_path:
+                        self.track_bpm = new_b
+                        self.lbl_status_title.configure(text=with_bpm(self.lbl_status_title.cget("text"), new_b))
                 except Exception as e:
                     log.warning("BPM x%s failed for %s: %s", factor, t.get('Dateiname', iid), e)
 
@@ -1253,47 +1260,22 @@ class AnalyzeTab(ctk.CTkFrame):
         self.lbl_loop_info.configure(text="🔼 OUT SET", text_color="#FF0000")
         self.update_visual_markers()
 
+    def active_beats(self):
+        """Beat-Grid des Tracks, der im Player liegt, auch wenn in der Liste ein anderer markiert ist."""
+        path = self.current_playing_path
+        if path:
+            for t in list(self.data_map.values()) + self.all_tracks:
+                if t.get('Pfad') == path:
+                    beats = t.get('detected_beats')
+                    return beats if beats is not None and len(beats) > 0 else None
+            return None
+        beats = self.detected_beats
+        return beats if beats is not None and len(beats) > 0 else None
+
     def get_snapped_time(self, t):
-        if not self.var_snap.get() or self.detected_beats is None: return t
-        idx = (np.abs(self.detected_beats - t)).argmin()
-        return self.detected_beats[idx]
-
-    def set_smart_bar(self, b):
-        if not self.current_playing_path: return
-        
-        # 1. Falls kein IN-Punkt da ist, setzen (nutzt dein set_in mit Snap)
-        
-        self.set_in()
-            
-        # 2. Schläge berechnen (1 Bar = 4 Beats)
-        needed_beats = b * 4
-        
-        # 3. FALL A: BEATGRID VORHANDEN (Präzisions-Modus)
-        if self.detected_beats is not None and len(self.detected_beats) > 0:
-            try:
-                # Finde den Index des aktuellen IN-Punktes im Grid
-                idx = (np.abs(self.detected_beats - self.sampler_in)).argmin()
-                target_idx = idx + needed_beats
-                
-                # Setze OUT exakt auf den Schlag im Grid
-                if target_idx < len(self.detected_beats):
-                    self.sampler_out = self.detected_beats[target_idx]
-                else:
-                    self.sampler_out = self.detected_beats[-1]
-                    
-                self.lbl_loop_info.configure(text=f"🤖 Smart {b}B (Grid-Locked)", text_color="#00AA00")
-            except:
-                # Sicherheits-Fallback auf Mathe
-                self.sampler_out = self.sampler_in + ((60/self.track_bpm)*needed_beats)
-        
-        # 4. FALL B: KEIN GRID DA (Deine bewährte Mathe-Logik)
-        elif self.track_bpm > 0:
-            self.sampler_out = self.sampler_in + ((60/self.track_bpm)*needed_beats)
-            self.lbl_loop_info.configure(text=f"🤖 Smart {b}B (Math-Only)", text_color="orange")
-
-        # 5. UI & Audio starten
-        self.update_visual_markers()
-        self.preview_loop()
+        beats = self.active_beats()
+        if not self.var_snap.get() or beats is None: return t
+        return beats[(np.abs(beats - t)).argmin()]
 
     def update_visual_markers(self):
         if self.total_duration <= 0: return
@@ -1306,7 +1288,10 @@ class AnalyzeTab(ctk.CTkFrame):
         f = filedialog.asksaveasfilename(defaultextension=".wav")
         if f:
             d, sr = sf.read(self.current_playing_path)
-            sf.write(f, d[int(self.sampler_in*sr):int(self.sampler_out*sr)], sr)
+            cut = d[int(self.sampler_in*sr):int(self.sampler_out*sr)]
+            if self.var_polish.get():
+                cut = polish_loop(cut, sr)
+            sf.write(f, cut, sr)
             messagebox.showinfo("Saved", f"Loop saved: {f}")
         self.app.lift()
         self.app.focus_force()    
@@ -1742,20 +1727,21 @@ class AnalyzeTab(ctk.CTkFrame):
         needed_beats = bars * 4
         
         # 3. Beat-Grid Navigation (Die präzise Methode)
-        if self.detected_beats is not None and len(self.detected_beats) > 0:
+        beats = self.active_beats()
+        if beats is not None:
             # Finde den Index des aktuellen IN-Punktes im Grid
-            idx = (np.abs(self.detected_beats - self.sampler_in)).argmin()
+            idx = (np.abs(beats - self.sampler_in)).argmin()
             
             # Ziel-Index berechnen (IN-Index + Anzahl Beats)
             target_idx = idx + needed_beats
             
             # Prüfen, ob der Song lang genug ist
-            if target_idx < len(self.detected_beats):
-                self.sampler_out = self.detected_beats[target_idx]
+            if target_idx < len(beats):
+                self.sampler_out = beats[target_idx]
                 self.lbl_loop_info.configure(text=f"🤖 Smart {bars}B (Grid-Locked)", text_color="#00AA00")
             else:
                 # Fallback falls Ende erreicht
-                self.sampler_out = self.detected_beats[-1]
+                self.sampler_out = beats[-1]
         
         # 4. Mathematischer Fallback (nur falls kein Grid vorhanden ist)
         elif self.track_bpm > 0:

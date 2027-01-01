@@ -84,6 +84,29 @@ def get_executable_path(name):
             d = os.path.dirname(d)
         return os.path.join(d, f"{name}.py")
 
+def polish_loop(data, sr, peak_db=-1.0, fade_in_ms=2.0, fade_out_ms=5.0):
+    """✨ Polish für gespeicherte Loops: Micro-Fades gegen Knackser, dann Normalisierung.
+
+    Die Länge bleibt auf das Sample genau gleich, der Loop bleibt also im Takt. Der Fade am
+    Anfang ist sehr kurz, damit eine Kick auf der Eins ihren Anschlag behält. Stille wird nicht
+    verstärkt. Gibt eine Kopie zurück, data bleibt unverändert.
+    """
+    import numpy as np
+    out = np.array(data, dtype=np.float64, copy=True)
+    n = len(out)
+    if n < 8:
+        return out
+    shape = (-1,) + (1,) * (out.ndim - 1)          # passt für Mono und Stereo
+    n_in = max(2, min(int(sr * fade_in_ms / 1000), n // 4))
+    n_out = max(2, min(int(sr * fade_out_ms / 1000), n // 4))
+    out[:n_in] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(n_in) / (n_in - 1))).reshape(shape)
+    out[-n_out:] *= (0.5 + 0.5 * np.cos(np.pi * np.arange(n_out) / (n_out - 1))).reshape(shape)
+    peak = float(np.abs(out).max())
+    if peak > 1e-3:                                # unter -60 dBFS: Stille, nicht hochziehen
+        out *= 10 ** (peak_db / 20) / peak
+    return out
+
+
 # --- Config-Datei für llama-server Override (chat_server.json) ---
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".djgadget")
 CONFIG_FILE = os.path.join(CONFIG_DIR, "chat_server.json")

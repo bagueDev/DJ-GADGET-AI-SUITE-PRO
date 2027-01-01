@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### 🔁 Sampler
+- **Fix: ✨ Polish wirkt jetzt** – das Häkchen hatte bisher keine Funktion. Save Loop setzt nun Micro-Fades (2 ms am Anfang, 5 ms am Ende) gegen Knackser und normalisiert auf -1 dBFS. Die Länge bleibt auf das Sample genau gleich. Ohne Häkchen wird der Ausschnitt unverändert gespeichert.
+- **Fix: Snap und Smart Loops** nutzen immer das Beat-Grid des laufenden Tracks, auch wenn in der Liste ein anderer markiert ist.
+- **Entfernt: ✂️ Auto-Trim** – das Häkchen hatte keine Funktion; Loop-Punkte aufs Grid setzt 🧲 Snap.
+
+### 🎧 Analyzer
+- **Fix: Beat-Grid nach Tempo-Korrektur** – wurde ein Track auf ein verwandtes Tempo eingerastet erkannt (z. B. DnB mit 117 statt 87,5 BPM), passte nach der Korrektur nur die BPM-Zahl. Jetzt wird auch das Grid neu bestimmt. Bereits gescannte Tracks brauchen dafür einen Rescan.
+- **Fix: BPM (2x) und (/2)** ändern jetzt auch die Anzeige im Player.
+
 ## [3.3.1] - 2026-11-17
 
 ### 💻 Intel-Build

@@ -53,7 +53,6 @@ Now: set the loop, click *Save Loop*, done.
 
 - **IN / OUT** points while the track keeps playing (keys `I` / `O`)
 - **🧲 Snap to Beat** – a magnetic beat grid, loops land on the bar
-- **✂️ Auto-Trim** – looped a bit off? Your loop points are nudged onto the grid
 - **Smart Loops** – set a loop of up to 32 bars from the current position
 - **🔁 Preview** and **➡️ Exit loop** (phase-accurate, no jump)
 - **💾 Save Loop as WAV** with **✨ Polish**: normalization + micro-fades (no clicks)

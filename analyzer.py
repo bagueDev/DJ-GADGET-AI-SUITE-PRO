@@ -278,6 +278,19 @@ def refine_bpm(y, sr, coarse_bpm, beat_times=None, hop_length=512):
     return bpm
 
 
+def grid_for_tempo(y, sr, raw_bpm, bpm, beat_times):
+    """Beat-Grid passend zum endgültigen Tempo.
+
+    War librosa auf ein verwandtes Tempo eingerastet (113 statt 85/170), liegen auch seine Beats
+    falsch. Dann werden sie mit dem richtigen Tempo neu gesucht. Gleiches, halbes und doppeltes
+    Tempo behalten ihr Grid.
+    """
+    if raw_bpm <= 0 or bpm <= 0 or min(abs(np.log2(bpm / raw_bpm) - k) for k in (-1, 0, 1)) < 0.1:
+        return beat_times
+    _, frames = librosa.beat.beat_track(y=y, sr=sr, bpm=bpm)
+    return librosa.frames_to_time(frames, sr=sr) if len(frames) >= 8 else beat_times
+
+
 def analyze_track(file_path, do_write_tags=False, min_bpm=0, max_bpm=999):
     try:
         # 1. Gesamtdauer ermitteln
@@ -291,9 +304,6 @@ def analyze_track(file_path, do_write_tags=False, min_bpm=0, max_bpm=999):
         tempo, beat_frames = librosa.beat.beat_track(y=y, sr=sr)
         beat_times = librosa.frames_to_time(beat_frames, sr=sr)
         
-        # Wir speichern JEDEN Schlag von Sekunde 0 bis Ende
-        beats_string = ";".join([str(round(float(t), 3)) for t in beat_times])
-
         # --- KEY ANALYSE (Nur auf einem Ausschnitt für Speed) ---
         # Wir nehmen 60 Sekunden ab dem 30% Offset
         start_offset_sec = total_duration * 0.3
@@ -306,7 +316,11 @@ def analyze_track(file_path, do_write_tags=False, min_bpm=0, max_bpm=999):
 
         # --- BPM LOGIK ---
         bpm_val = float(tempo[0]) if np.ndim(tempo) > 0 else float(tempo)
-        bpm_val = refine_bpm(y, sr, bpm_val, beat_times)
+        raw_bpm = bpm_val
+        bpm_val = refine_bpm(y, sr, raw_bpm, beat_times)
+        beat_times = grid_for_tempo(y, sr, raw_bpm, bpm_val, beat_times)
+        # Wir speichern JEDEN Schlag von Sekunde 0 bis Ende
+        beats_string = ";".join([str(round(float(t), 3)) for t in beat_times])
         if min_bpm > 0 and bpm_val < min_bpm: bpm_val *= 2
         elif max_bpm > 0 and max_bpm < 999 and bpm_val > max_bpm: bpm_val /= 2
         

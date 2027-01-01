@@ -53,7 +53,6 @@ Jetzt: Loop setzen, *Save Loop* klicken, fertig.
 
 - **IN / OUT**-Punkte, während der Track weiterläuft (Tasten `I` / `O`)
 - **🧲 Snap to Beat**: magnetisches Taktgitter, Loops landen auf dem Takt
-- **✂️ Auto-Trim**: etwas schief geloopt? Die Loop-Punkte werden aufs Grid angepasst
 - **Smart Loops**: Loops bis 32 Takte ab der aktuellen Position
 - **🔁 Preview** und **➡️ Exit Loop** (phasenrein, ohne Sprung)
 - **💾 Save Loop als WAV** mit **✨ Polish**: Normalisierung + Micro-Fades (keine Klicks)
