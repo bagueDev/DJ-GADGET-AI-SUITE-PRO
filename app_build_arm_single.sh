@@ -29,9 +29,9 @@ set -euo pipefail
 #    Ergebnis: dist/<App-Name>.app und dist/<App-Name>.dmg
 
 # --- KONFIGURATION ---
-APP_NAME="DJ Gadget AI-Suite Pro v3.3.1 @bagueDEV ARM"
+APP_NAME="DJ Gadget AI-Suite Pro v3.3.2 @bagueDEV ARM"
 ICON_FILE="icon.icns"
-VERSION="3.3.1"
+VERSION="3.3.2"
 DEST_APP="dist/$APP_NAME.app"
 
 # Farben

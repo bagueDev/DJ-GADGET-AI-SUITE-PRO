@@ -29,9 +29,9 @@ set -euo pipefail
 #      mkdir -p ../llama_server_bin && cp build/bin/llama-server ../llama_server_bin/
 #    LLAMA_BUILD_NUMBER ist Pflicht: beim flachen Klon würde sonst die Web UI "b1" gesucht und der Build scheitert.
 
-APP_NAME="DJ Gadget AI-Suite Pro v3.3.1 @bagueDEV Intel"
+APP_NAME="DJ Gadget AI-Suite Pro v3.3.2 @bagueDEV Intel"
 ICON_FILE="icon.icns"
-VERSION="3.3.1"
+VERSION="3.3.2"
 DEST_APP="dist/$APP_NAME.app"
 
 export MACOSX_DEPLOYMENT_TARGET=11.0

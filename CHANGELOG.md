@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [3.3.2] - 2027-01-01
 
 ### 🔁 Sampler
 - **Fix: ✨ Polish wirkt jetzt** – das Häkchen hatte bisher keine Funktion. Save Loop setzt nun Micro-Fades (2 ms am Anfang, 5 ms am Ende) gegen Knackser und normalisiert auf -1 dBFS. Die Länge bleibt auf das Sample genau gleich. Ohne Häkchen wird der Ausschnitt unverändert gespeichert.
